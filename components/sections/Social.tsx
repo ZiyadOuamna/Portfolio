@@ -8,7 +8,7 @@ export default function Social() {
     { icon: Github, href: "https://github.com/ZiyadOuamna", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/ziyad-ouamna/", label: "LinkedIn" },
     { icon: Twitter, href: "https://x.com/ZiyadOuamna", label: "Twitter" },
-    { icon: Instagram, href: "https://instagram.com/Ziyad_Ouamna_officiel", label: "Instagram" },
+    { icon: Instagram, href: "https://instagram.com/Ziyad.Ouamna.officiel", label: "Instagram" },
     { icon: Mail, href: "mailto:ziyadouamna.service@gmail.com", label: "Email" },
   ];
 
