@@ -7,9 +7,12 @@ import Image from "next/image";
 import { getAssetPath } from "@/lib/pathHelper";
 
 const roles = [
-  "Full Stack Developer",
-  "Graphic Designer",
+  "Entrepreneur",
+  "Software Engineer",
   "Digital Marketer",
+  "Graphic Designer",
+  "Video and Audio Editor",
+  "Content Creator",
 ];
 
 export default function Hero() {
@@ -158,7 +161,7 @@ export default function Hero() {
                 I craft <span className="text-indigo-600 dark:text-indigo-400 font-semibold">performant applications</span>,
                 design <span className="text-purple-600 dark:text-purple-400 font-semibold">stunning interfaces</span>,
                 and deliver <span className="text-pink-600 dark:text-pink-400 font-semibold">conversion-optimized experiences</span>. I also trade in the
-                <span className="text-indigo-700 dark:text-indigo-300 font-semibold"> financial markets</span>, bringing a data-driven mindset to product decisions.
+                <span className="text-indigo-700 dark:text-indigo-300 font-semibold"> financial markets</span>, bringing a data-driven mindset to product decisions. As a <span className="text-green-600 dark:text-green-400 font-semibold">content creator</span> and <span className="text-orange-600 dark:text-orange-400 font-semibold">entrepreneur</span>, I share insights and build innovative solutions.
               </motion.p>
 
               {/* Availability Badge */}

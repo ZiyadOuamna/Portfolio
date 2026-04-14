@@ -11,7 +11,7 @@ import { getAssetPath } from "@/lib/pathHelper";
 
 type Project = {
   title: string;
-  domain: "development" | "design" | "marketing" | "trading";
+  domain: "development" | "design" | "marketing" | "trading" | "smm" | "wency" | "e-commerce";
   description: string;
   tags: string[];
   link?: string;
@@ -178,6 +178,30 @@ const allProjects: Project[] = [
     description: "Trading metrics, risk and performance dashboard.", 
     tags: ["Python", "Pandas", "Plotly"] 
   },
+  
+  {
+    title: "Wency Platform",
+    domain: "wency",
+    description: "A comprehensive showcase of the Wency project.",
+    tags: ["Platform"],
+    images: ["/projects/wency/WENCY pour portfolio.png"]
+  },
+  
+  {
+    title: "E-Commerce Store",
+    domain: "e-commerce",
+    description: "Modern and conversion-optimized e-commerce platform.",
+    tags: ["Shopify", "Design", "E-commerce"],
+    images: ["/projects/ecom/image.png"]
+  },
+  
+  {
+    title: "Social Media Marketing (SMM)",
+    domain: "smm",
+    description: "Creative and engaging social media post designs to boost brand awareness.",
+    tags: ["Marketing", "Social Media", "Design"],
+    images: ["/projects/SMS/image.png"]
+  }
 ];
 
 const filters = [
@@ -186,6 +210,9 @@ const filters = [
   { key: "design", label: "Design" },
   { key: "marketing", label: "Marketing" },
   { key: "trading", label: "Trading" },
+  { key: "smm", label: "SMM" },
+  { key: "wency", label: "Wency" },
+  { key: "e-commerce", label: "E-Commerce" },
 ] as const;
 
 function ProjectsContent() {
@@ -211,9 +238,14 @@ function ProjectsContent() {
       case "design":
         return "from-purple-500 to-pink-600";
       case "marketing":
+      case "smm":
         return "from-orange-500 to-red-600";
       case "trading":
         return "from-emerald-500 to-teal-600";
+      case "wency":
+        return "from-blue-400 to-indigo-500";
+      case "e-commerce":
+        return "from-green-500 to-emerald-600";
       default:
         return "from-indigo-500 to-pink-500";
     }

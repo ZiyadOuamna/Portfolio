@@ -55,8 +55,48 @@ const projects = [
       "/projects/Development/inscriptionenclic/home.jpeg",
       "/projects/Development/inscriptionenclic/connexion-alert.jpeg",
       "/projects/Development/inscriptionenclic/form-login.jpeg",
-      "/projects/Development/inscriptionenclic/infos-auth-incorrect.jpeg",
       "/projects/Development/inscriptionenclic/infos-deja-existe.jpeg",
+    ]
+  },
+  {
+    title: "Brand Identity for Organic Honey",
+    category: "Design",
+    description: "Comprehensive brand identity design for an organic honey business, including logo creation and packaging design to reflect the natural and pure qualities of the product.",
+    tags: ["Illustrator"],
+    gradient: "from-purple-500 to-pink-600",
+    images: [
+      "/projects/Design/brandMiel/LOGO POUR OUVERTURE.png",
+      "/projects/Design/brandMiel/LOGO.png",
+      "/projects/Design/brandMiel/emballage caroubie petite.png",
+      "/projects/Design/brandMiel/emballage caroubie.png",
+      "/projects/Design/brandMiel/Emballage citrone petite.png",
+      "/projects/Design/brandMiel/Emballage citrone.png",
+      "/projects/Design/brandMiel/emballage orange petite.png",
+    ]
+  },
+  { 
+    title: "Agency Home Page", 
+    category: "Design", 
+    description: "Modern and vibrant home page design for a digital marketing agency, showcasing services and client success stories.", 
+    tags: ["Illustrator"], 
+    gradient: "from-purple-500 to-pink-600",
+    images: [
+      "/projects/Design/homePage/imarketing.png",
+    ]
+  },
+  { 
+    title: "Sports Event Visual Identity", 
+    category: "Design", 
+    description: "Complete branding package for a football tournament including dynamic promotional posters, formal invitations, and appreciation certificates.", 
+    tags: ["Illustrator"], 
+    gradient: "from-purple-500 to-pink-600",
+    images: [
+      "/projects/Design/BTS/appreciation-1.png",
+      "/projects/Design/BTS/tournament-vert.jpg",
+      "/projects/Design/BTS/tournament-vert.png",
+      "/projects/Design/BTS/tournament.png",
+      "/projects/Design/BTS/invitation.png",
+      "/projects/Design/BTS/appreciation-2.png",
     ]
   },
 ];
@@ -80,7 +120,7 @@ export default function Portfolio() {
             Featured Projects
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-xs md:text-sm max-w-3xl mx-auto hidden md:block">
-            Explore my latest work across development, design, and marketing. Each project showcases my approach to solving real-world challenges with innovative solutions.
+            To keep this site lightweight and fast, I've only highlighted a select few projects below. The main goal of this portfolio is to showcase my technical skills and creativity as a developer, though I have worked on many more projects throughout my career.
           </p>
         </motion.div>
 
