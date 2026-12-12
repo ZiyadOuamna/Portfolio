@@ -243,6 +243,16 @@ export default function Hero() {
                 >
                   {lang === "fr" ? "Me contacter" : "Get In Touch"}
                 </button>
+
+                <a
+                  href={getAssetPath("/CV_Ziyad_OUAMNA.pdf")}
+                  download="CV_Ziyad_OUAMNA.pdf"
+                  className="px-7 py-3.5 bg-linear-to-r from-indigo-500 to-pink-500 rounded-full font-semibold text-base md:text-lg 
+                  text-white hover:shadow-lg hover:shadow-indigo-500/40
+                  transform hover:scale-[1.03] transition-all duration-300 text-center"
+                >
+                  {lang === "fr" ? "Télécharger CV" : "Download CV"}
+                </a>
               </motion.div>
 
             </div>
