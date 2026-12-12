@@ -94,14 +94,19 @@ export default function Navbar() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15 }}
-            className="flex items-center gap-2.5 cursor-pointer shrink-0 whitespace-nowrap group"
+            className="flex items-center gap-2 lg:gap-2.5 cursor-pointer shrink-0 whitespace-nowrap"
             onClick={() => scrollToSection("#home")}
           >
-            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <Code2 className="w-4 h-4 text-white" />
+            <span className="text-base lg:text-lg xl:text-xl font-bold font-montserrat bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+              Software
+            </span>
+            <div className="flex items-center gap-1">
+              <Code2 className="w-5 h-5 lg:w-6 lg:h-6 text-indigo-500" />
+              <Palette className="w-4 h-4 lg:w-5 lg:h-5 text-purple-500" />
+              <TrendingUp className="w-4 h-4 lg:w-5 lg:h-5 text-pink-500" />
             </div>
-            <span className="text-base lg:text-lg font-bold tracking-tight font-montserrat text-slate-900 dark:text-white">
-              Ziyad<span className="text-indigo-500">.</span>
+            <span className="text-base lg:text-lg xl:text-xl font-bold font-montserrat bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+              Engineer
             </span>
           </motion.div>
 
