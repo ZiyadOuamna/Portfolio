@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useLanguage } from "@/lib/LanguageContext";
 import {
   Code2,
   Database,
@@ -16,43 +17,82 @@ import {
   Target,
 } from "lucide-react";
 
-const services = [
-  {
-    title: "Full Stack Development",
-    icon: Code2,
-    gradient: "from-indigo-500 to-blue-600",
-    description: "Building scalable, performant applications with modern technologies and clean architecture.",
-    features: [
-      { icon: Smartphone, text: "Responsive Web Apps" },
-      { icon: Database, text: "Backend & APIs" },
-      { icon: Rocket, text: "Performance Optimization" },
-    ],
-  },
-  {
-    title: "Graphic Design",
-    icon: Palette,
-    gradient: "from-purple-500 to-pink-600",
-    description: "Creating stunning visual identities and user interfaces that captivate and convert.",
-    features: [
-      { icon: Figma, text: "UI/UX Design" },
-      { icon: Layers, text: "Brand Identity" },
-      { icon: Sparkles, text: "Social Media Visuals" },
-    ],
-  },
-  {
-    title: "Digital Marketing",
-    icon: TrendingUp,
-    gradient: "from-pink-500 to-rose-600",
-    description: "Driving growth through data-driven strategies and conversion-optimized campaigns.",
-    features: [
-      { icon: Search, text: "Ads, Emailing , Data Scraping" },
-      { icon: BarChart3, text: "Analytics & Insights" },
-      { icon: Target, text: "Social Media Management" },
-    ],
-  },
-];
+const servicesByLang = {
+  en: [
+    {
+      title: "Full Stack Development",
+      icon: Code2,
+      gradient: "from-indigo-500 to-blue-600",
+      description: "Building scalable, performant applications with modern technologies and clean architecture.",
+      features: [
+        { icon: Smartphone, text: "Responsive Web Apps" },
+        { icon: Database, text: "Backend & APIs" },
+        { icon: Rocket, text: "Performance Optimization" },
+      ],
+    },
+    {
+      title: "Graphic Design",
+      icon: Palette,
+      gradient: "from-purple-500 to-pink-600",
+      description: "Creating stunning visual identities and user interfaces that captivate and convert.",
+      features: [
+        { icon: Figma, text: "UI/UX Design" },
+        { icon: Layers, text: "Brand Identity" },
+        { icon: Sparkles, text: "Social Media Visuals" },
+      ],
+    },
+    {
+      title: "Digital Marketing",
+      icon: TrendingUp,
+      gradient: "from-pink-500 to-rose-600",
+      description: "Driving growth through data-driven strategies and conversion-optimized campaigns.",
+      features: [
+        { icon: Search, text: "Ads, Emailing , Data Scraping" },
+        { icon: BarChart3, text: "Analytics & Insights" },
+        { icon: Target, text: "Social Media Management" },
+      ],
+    },
+  ],
+  fr: [
+    {
+      title: "Développement Full Stack",
+      icon: Code2,
+      gradient: "from-indigo-500 to-blue-600",
+      description: "Conception d'applications évolutives et performantes avec des technologies modernes et une architecture propre.",
+      features: [
+        { icon: Smartphone, text: "Applications Web Responsives" },
+        { icon: Database, text: "Backend & APIs" },
+        { icon: Rocket, text: "Optimisation des Performances" },
+      ],
+    },
+    {
+      title: "Design Graphique",
+      icon: Palette,
+      gradient: "from-purple-500 to-pink-600",
+      description: "Création d'identités visuelles marquantes et d'interfaces utilisateur qui captivent et convertissent.",
+      features: [
+        { icon: Figma, text: "Design UI/UX" },
+        { icon: Layers, text: "Identité de Marque" },
+        { icon: Sparkles, text: "Visuels Réseaux Sociaux" },
+      ],
+    },
+    {
+      title: "Marketing Digital",
+      icon: TrendingUp,
+      gradient: "from-pink-500 to-rose-600",
+      description: "Accélération de la croissance grâce à des stratégies basées sur les données et des campagnes optimisées.",
+      features: [
+        { icon: Search, text: "Publicité, Emailing & Data Scraping" },
+        { icon: BarChart3, text: "Analytique & Insights" },
+        { icon: Target, text: "Gestion des Réseaux Sociaux" },
+      ],
+    },
+  ],
+};
 
 export default function Services() {
+  const { lang } = useLanguage();
+  const services = servicesByLang[lang];
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -88,14 +128,26 @@ export default function Services() {
           className="text-center mb-4 md:mb-8"
         >
           <h2 className="text-lg md:text-2xl lg:text-3xl font-bold mb-1.5 md:mb-2 text-slate-900 dark:text-white">
-            Comprehensive{" "}
-            <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Services
-            </span>
+            {lang === "fr" ? (
+              <>
+                Services{" "}
+                <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  Complets
+                </span>
+              </>
+            ) : (
+              <>
+                Comprehensive{" "}
+                <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  Services
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-[10px] md:text-sm max-w-xl mx-auto leading-relaxed">
-            From concept to launch, I provide end-to-end solutions that combine technical excellence,
-            creative design, and strategic marketing.
+            {lang === "fr"
+              ? "De la conception au lancement, je fournis des solutions complètes alliant excellence technique, design créatif et marketing stratégique."
+              : "From concept to launch, I provide end-to-end solutions that combine technical excellence, creative design, and strategic marketing."}
           </p>
         </motion.div>
 
@@ -185,7 +237,7 @@ export default function Services() {
           className="text-center mt-4 md:mt-8"
         >
           <p className="text-slate-600 dark:text-slate-400 mb-2 md:mb-2.5 text-[9px] md:text-xs">
-            Ready to bring your vision to life?
+            {lang === "fr" ? "Prêt à donner vie à votre vision ?" : "Ready to bring your vision to life?"}
           </p>
           <button
             onClick={() => {
@@ -194,7 +246,7 @@ export default function Services() {
             }}
             className="px-4 md:px-5 py-1.5 md:py-2 text-xs md:text-sm bg-linear-to-r from-indigo-500 to-pink-500 text-white rounded-full font-semibold hover:shadow-2xl hover:shadow-indigo-500/50 transform hover:scale-105 transition-all duration-300"
           >
-            Start a Project
+            {lang === "fr" ? "Démarrer un projet" : "Start a Project"}
           </button>
         </motion.div>
       </div>

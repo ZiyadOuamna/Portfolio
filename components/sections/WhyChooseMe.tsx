@@ -2,8 +2,30 @@
 
 import { motion } from "framer-motion";
 import { Award, CheckCircle2, Shield, Zap, Users, Clock } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
+
+const pointsByLang = {
+  en: [
+    { icon: Award, title: "Professional Quality", desc: "Clean code, polished UI, performance and accessibility at pro standards." },
+    { icon: CheckCircle2, title: "Tangible Results", desc: "Clear goals, tracked KPIs, deliverables that drive real value." },
+    { icon: Zap, title: "Fast Delivery", desc: "Accurate planning, efficient sprints, deadlines respected." },
+    { icon: Shield, title: "Reliable & Transparent", desc: "Clear process, proactive communication, no ambiguity." },
+    { icon: Users, title: "Client-Centered", desc: "Listening, guidance, and support from start to finish." },
+    { icon: Clock, title: "Ongoing Support", desc: "Maintenance, improvements, and support after delivery." },
+  ],
+  fr: [
+    { icon: Award, title: "Qualité Professionnelle", desc: "Code propre, interface soignée, performance et accessibilité aux standards pro." },
+    { icon: CheckCircle2, title: "Résultats Concrets", desc: "Objectifs clairs, KPIs suivis, livrables qui créent une vraie valeur." },
+    { icon: Zap, title: "Livraison Rapide", desc: "Planification précise, sprints efficaces, délais respectés." },
+    { icon: Shield, title: "Fiable & Transparent", desc: "Processus clair, communication proactive, aucune ambiguïté." },
+    { icon: Users, title: "Centré Client", desc: "Écoute, conseil et accompagnement du début à la fin." },
+    { icon: Clock, title: "Support Continu", desc: "Maintenance, améliorations et suivi après la livraison." },
+  ],
+};
 
 export default function WhyChooseMe() {
+  const { lang } = useLanguage();
+  const points = pointsByLang[lang];
   const container = {
     hidden: { opacity: 0 },
     visible: {
@@ -16,15 +38,6 @@ export default function WhyChooseMe() {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
   };
-
-  const points = [
-    { icon: Award, title: "Professional Quality", desc: "Clean code, polished UI, performance and accessibility at pro standards." },
-    { icon: CheckCircle2, title: "Tangible Results", desc: "Clear goals, tracked KPIs, deliverables that drive real value." },
-    { icon: Zap, title: "Fast Delivery", desc: "Accurate planning, efficient sprints, deadlines respected." },
-    { icon: Shield, title: "Reliable & Transparent", desc: "Clear process, proactive communication, no ambiguity." },
-    { icon: Users, title: "Client-Centered", desc: "Listening, guidance, and support from start to finish." },
-    { icon: Clock, title: "Ongoing Support", desc: "Maintenance, improvements, and support after delivery." },
-  ];
 
   return (
     <section 
@@ -48,13 +61,15 @@ export default function WhyChooseMe() {
             variants={item} 
             className="text-xl md:text-4xl lg:text-5xl font-bold mb-2 md:mb-3 text-slate-900 dark:text-white"
           >
-            Why Choose Me
+            {lang === "fr" ? "Pourquoi Me Choisir" : "Why Choose Me"}
           </motion.h2>
           <motion.p 
             variants={item} 
             className="text-slate-600 dark:text-slate-400 text-xs md:text-base max-w-3xl mx-auto leading-relaxed"
           >
-            A hybrid, results-driven approach: tech, design, and marketing working together to grow your business.
+            {lang === "fr"
+              ? "Une approche hybride axée sur les résultats : technologie, design et marketing réunis pour développer votre activité."
+              : "A hybrid, results-driven approach: tech, design, and marketing working together to grow your business."}
           </motion.p>
         </motion.div>
 

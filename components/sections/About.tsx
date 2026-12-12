@@ -2,17 +2,24 @@
 
 import { motion } from "framer-motion";
 import { Code2, Palette, TrendingUp, Sparkles } from "lucide-react";
-import Image from "next/image"; // J'utilise next/image c'est mieux si possible, sinon garde img
-// Si tu as le helper, tu peux l'importer, sinon laisse le src en dur comme tu as fait
-// import { getAssetPath } from "@/lib/pathHelper"; 
+import { useLanguage } from "@/lib/LanguageContext";
 
-const skills = [
-  { icon: Code2, label: "Development", color: "indigo" },
-  { icon: Palette, label: "Design", color: "purple" },
-  { icon: TrendingUp, label: "Marketing", color: "pink" },
-];
+const skillsByLang = {
+  en: [
+    { icon: Code2, label: "Development", color: "indigo" },
+    { icon: Palette, label: "Design", color: "purple" },
+    { icon: TrendingUp, label: "Marketing", color: "pink" },
+  ],
+  fr: [
+    { icon: Code2, label: "Développement", color: "indigo" },
+    { icon: Palette, label: "Design", color: "purple" },
+    { icon: TrendingUp, label: "Marketing", color: "pink" },
+  ],
+};
 
 export default function About() {
+  const { lang } = useLanguage();
+  const skills = skillsByLang[lang];
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -48,15 +55,24 @@ export default function About() {
             variants={itemVariants}
             className="text-2xl md:text-4xl lg:text-4xl font-bold mb-1.5 md:mb-4 text-slate-900 dark:text-white"
           >
-            The <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Hybrid</span> Approach
+            {lang === "fr" ? (
+              <>
+                L&apos;approche <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Hybride</span>
+              </>
+            ) : (
+              <>
+                The <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">Hybrid</span> Approach
+              </>
+            )}
           </motion.h2>
           
           <motion.p
             variants={itemVariants}
             className="text-slate-600 dark:text-slate-400 text-[11px] md:text-lg max-w-2xl mx-auto leading-relaxed"
           >
-            I don&apos;t just build products — I craft experiences that blend clean architecture,
-            stunning visuals, and strategic marketing to drive real results.
+            {lang === "fr"
+              ? "Je ne construis pas seulement des produits — je crée des expériences qui allient architecture propre, visuels percutants et marketing stratégique pour générer de vrais résultats."
+              : "I don't just build products — I craft experiences that blend clean architecture, stunning visuals, and strategic marketing to drive real results."}
           </motion.p>
         </motion.div>
 
@@ -86,14 +102,14 @@ export default function About() {
                 transition={{ duration: 3, repeat: Infinity }}
                 className="absolute -top-2 -right-2 md:-top-4 md:-right-4 bg-indigo-500 text-white px-3 py-1 md:px-4 md:py-2 rounded-full font-semibold shadow-lg text-[11px] md:text-base z-10"
               >
-                5+ Years
+                {lang === "fr" ? "5+ Ans" : "5+ Years"}
               </motion.div>
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
                 className="absolute -bottom-2 -left-2 md:-bottom-4 md:-left-4 bg-pink-500 text-white px-3 py-1 md:px-4 md:py-2 rounded-full font-semibold shadow-lg text-[11px] md:text-base z-10"
               >
-                50+ Projects
+                {lang === "fr" ? "50+ Projets" : "50+ Projects"}
               </motion.div>
             </div>
           </motion.div>
@@ -108,13 +124,17 @@ export default function About() {
           >
             <div className="space-y-2 md:space-y-4">
               <h3 className="text-base md:text-2xl font-bold text-center md:text-left text-slate-900 dark:text-white">
-                Building Digital Excellence
+                {lang === "fr" ? "Bâtir l'Excellence Digitale" : "Building Digital Excellence"}
               </h3>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-[11px] md:text-base text-justify">
-                As a full-stack developer, I combine my technical skills with a creative approach to deliver complete digital solutions. Whether it&apos;s web development, mobile applications, UI/UX design, or even brand identity creation, I handle every step of the development process to turn your ideas into tangible projects.
+                {lang === "fr"
+                  ? "En tant que développeur full-stack, j'allie mes compétences techniques à une approche créative pour concevoir des solutions digitales complètes. Qu'il s'agisse de développement web, d'applications mobiles, de design UI/UX ou de création d'identité de marque, je maîtrise chaque étape pour transformer vos idées en projets concrets."
+                  : "As a full-stack developer, I combine my technical skills with a creative approach to deliver complete digital solutions. Whether it's web development, mobile applications, UI/UX design, or even brand identity creation, I handle every step of the development process to turn your ideas into tangible projects."}
               </p>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-[11px] md:text-base text-justify">
-                I also place a strong emphasis on ensuring an optimal user experience, by combining modern technologies with effective design practices. My user-centered approach and digital marketing expertise enable me to create interactive and engaging experiences while ensuring strong online visibility for my clients.
+                {lang === "fr"
+                  ? "J'accorde également une importance particulière à l'expérience utilisateur, en combinant technologies modernes et bonnes pratiques de design. Mon approche centrée sur l'utilisateur et mon expertise en marketing digital me permettent de créer des expériences interactives et engageantes tout en assurant une forte visibilité en ligne."
+                  : "I also place a strong emphasis on ensuring an optimal user experience, by combining modern technologies with effective design practices. My user-centered approach and digital marketing expertise enable me to create interactive and engaging experiences while ensuring strong online visibility for my clients."}
               </p>
             </div>
 

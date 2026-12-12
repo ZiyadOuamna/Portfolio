@@ -2,8 +2,10 @@
 
 import { motion } from 'framer-motion';
 import { Code2, Palette, Cloud } from 'lucide-react';
+import { useLanguage } from '@/lib/LanguageContext';
 
 const Technologies = () => {
+  const { lang } = useLanguage();
   const technologies = [
     {
       category: 'Frontend',
@@ -14,11 +16,15 @@ const Technologies = () => {
     {
       category: 'Design',
       icon: Palette,
-      items: ['Visual Stimulation and Personal Creativity without any tool of design.'],
+      items: [
+        lang === 'fr'
+          ? 'Stimulation visuelle et créativité personnelle.'
+          : 'Visual Stimulation and Personal Creativity without any tool of design.'
+      ],
       color: 'from-purple-500 to-pink-500'
     },
     {
-      category: 'Tools & Deployment',
+      category: lang === 'fr' ? 'Outils & Déploiement' : 'Tools & Deployment',
       icon: Cloud,
       items: ['Git', 'GitHub', 'Vercel', 'GitHub Pages', 'Next.js Export'],
       color: 'from-orange-500 to-red-500'
@@ -64,14 +70,27 @@ const Technologies = () => {
           className="mb-16 text-center"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white mb-4">
-            Technologies
-            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
-              Utilisées
-            </span>
+            {lang === 'fr' ? (
+              <>
+                Technologies
+                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
+                  Utilisées
+                </span>
+              </>
+            ) : (
+              <>
+                Technologies
+                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
+                  Used
+                </span>
+              </>
+            )}
           </h2>
           <div className="h-1 w-20 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto"></div>
           <p className="text-slate-600 dark:text-slate-400 text-lg mt-6 max-w-2xl mx-auto">
-            Les outils et technologies utilisés pour développer ce portfolio
+            {lang === 'fr'
+              ? 'Les outils et technologies utilisés pour développer ce portfolio'
+              : 'The tools and technologies used to build this portfolio'}
           </p>
         </motion.div>
 

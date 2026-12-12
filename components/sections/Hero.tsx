@@ -5,23 +5,41 @@ import { useEffect, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/pathHelper";
+import { useLanguage } from "@/lib/LanguageContext";
 
-const roles = [
-  "Entrepreneur",
-  "Software Engineer",
-  "Digital Marketer",
-  "Graphic Designer",
-  "Video and Audio Editor",
-  "Content Creator",
-];
+const rolesByLang = {
+  en: [
+    "Entrepreneur",
+    "Software Engineer",
+    "Digital Marketer",
+    "Graphic Designer",
+    "Video and Audio Editor",
+    "Content Creator",
+  ],
+  fr: [
+    "Entrepreneur",
+    "Ingénieur Logiciel",
+    "Marketeur Digital",
+    "Designer Graphique",
+    "Monteur Vidéo & Audio",
+    "Créateur de Contenu",
+  ],
+};
 
 export default function Hero() {
+  const { lang } = useLanguage();
+  const roles = rolesByLang[lang];
   const [currentRole, setCurrentRole] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const role = roles[currentRole];
+    setDisplayText("");
+    setIsDeleting(false);
+  }, [lang]);
+
+  useEffect(() => {
+    const role = roles[currentRole % roles.length];
     const timeout = setTimeout(
       () => {
         if (!isDeleting) {
@@ -43,7 +61,7 @@ export default function Hero() {
     );
 
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, currentRole]);
+  }, [displayText, isDeleting, currentRole, roles]);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -123,7 +141,7 @@ export default function Hero() {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 className="text-indigo-600 dark:text-indigo-400 text-lg md:text-xl mb-4 font-semibold"
               >
-                👋 Hello, I&apos;m
+                👋 {lang === "fr" ? "Bonjour, je suis" : "Hello, I'm"}
               </motion.p>
 
               {/* Name */}
@@ -158,10 +176,21 @@ export default function Hero() {
                 transition={{ duration: 0.5, delay: 0.6 }}
                 className="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-3xl mb-10 leading-relaxed"
               >
-                I craft <span className="text-indigo-600 dark:text-indigo-400 font-semibold">performant applications</span>,
-                design <span className="text-purple-600 dark:text-purple-400 font-semibold">stunning interfaces</span>,
-                and deliver <span className="text-pink-600 dark:text-pink-400 font-semibold">conversion-optimized experiences</span>. I also trade in the
-                <span className="text-indigo-700 dark:text-indigo-300 font-semibold"> financial markets</span>, bringing a data-driven mindset to product decisions. As a <span className="text-green-600 dark:text-green-400 font-semibold">content creator</span> and <span className="text-orange-600 dark:text-orange-400 font-semibold">entrepreneur</span>, I share insights and build innovative solutions.
+                {lang === "fr" ? (
+                  <>
+                    Je conçois des <span className="text-indigo-600 dark:text-indigo-400 font-semibold">applications performantes</span>,
+                    je crée des <span className="text-purple-600 dark:text-purple-400 font-semibold">interfaces remarquables</span>
+                    {" "}et je livre des <span className="text-pink-600 dark:text-pink-400 font-semibold">expériences optimisées pour la conversion</span>. J&apos;interviens également sur les
+                    <span className="text-indigo-700 dark:text-indigo-300 font-semibold"> marchés financiers</span>, apportant une approche orientée données aux décisions produit. En tant que <span className="text-green-600 dark:text-green-400 font-semibold">créateur de contenu</span> et <span className="text-orange-600 dark:text-orange-400 font-semibold">entrepreneur</span>, je partage mon expertise et bâtis des solutions innovantes.
+                  </>
+                ) : (
+                  <>
+                    I craft <span className="text-indigo-600 dark:text-indigo-400 font-semibold">performant applications</span>,
+                    design <span className="text-purple-600 dark:text-purple-400 font-semibold">stunning interfaces</span>,
+                    and deliver <span className="text-pink-600 dark:text-pink-400 font-semibold">conversion-optimized experiences</span>. I also trade in the
+                    <span className="text-indigo-700 dark:text-indigo-300 font-semibold"> financial markets</span>, bringing a data-driven mindset to product decisions. As a <span className="text-green-600 dark:text-green-400 font-semibold">content creator</span> and <span className="text-orange-600 dark:text-orange-400 font-semibold">entrepreneur</span>, I share insights and build innovative solutions.
+                  </>
+                )}
               </motion.p>
 
               {/* Availability Badge */}
@@ -173,9 +202,13 @@ export default function Hero() {
               >
                 <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-lg shadow-green-500/50" />
                 <div className="text-left">
-                  <p className="text-xs md:text-sm font-bold text-indigo-900 dark:text-indigo-100">Available for Projects</p>
+                  <p className="text-xs md:text-sm font-bold text-indigo-900 dark:text-indigo-100">
+                    {lang === "fr" ? "Disponible pour des projets" : "Available for Projects"}
+                  </p>
                   <p className="text-slate-600 dark:text-slate-300 text-xs md:text-sm">
-                    Open for freelance work and new opportunities.
+                    {lang === "fr"
+                      ? "Ouvert aux missions freelance et nouvelles opportunités."
+                      : "Open for freelance work and new opportunities."}
                   </p>
                 </div>
               </motion.div>
@@ -196,7 +229,7 @@ export default function Hero() {
                   hover:text-indigo-600 dark:hover:text-indigo-100
                   transform hover:scale-[1.03] transition-all duration-300"
                 >
-                  View My Work
+                  {lang === "fr" ? "Voir mes projets" : "View My Work"}
                 </button>
                 
                 <button
@@ -208,21 +241,8 @@ export default function Hero() {
                   hover:text-pink-600 dark:hover:text-white
                   transform hover:scale-[1.03] transition-all duration-300"
                 >
-                  Get In Touch
+                  {lang === "fr" ? "Me contacter" : "Get In Touch"}
                 </button>
-
-                <a
-                  href={getAssetPath("/CV Ziyad OUAMNA.pdf")}
-                  download="CV Ziyad OUAMNA.pdf"
-                  className="px-7 py-3.5 border-2 border-slate-300 dark:border-slate-600 rounded-full font-semibold text-base md:text-lg 
-                  text-slate-700 dark:text-indigo-200 
-                  hover:border-indigo-500 dark:hover:border-indigo-400 
-                  hover:bg-indigo-50 dark:hover:bg-indigo-500/10 
-                  hover:text-indigo-600 dark:hover:text-indigo-100
-                  transform hover:scale-[1.03] transition-all duration-300 text-center"
-                >
-                  Download CV
-                </a>
               </motion.div>
 
             </div>

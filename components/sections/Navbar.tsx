@@ -1,25 +1,35 @@
 "use client";
 
 import ThemeToggle from "../ui/ThemeToggle";
+import LanguageToggle from "../ui/LanguageToggle";
+import { useLanguage } from "@/lib/LanguageContext";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Code2, Palette, TrendingUp } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Why Choose Me", href: "#why" },
-  { name: "Portfolio", href: "#portfolio" },
-  { name: "Technologies", href: "#technologies" },
-  { name: "Skills", href: "#skills" },
-  { name: "Contact", href: "#contact" },
-  { name: "Follow Me", href: "#social" },
-  { name: "Footer", href: "#footer" },
-];
+const navItemsByLang = {
+  en: [
+    { name: "Home", href: "#home" },
+    { name: "About", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Portfolio", href: "#portfolio" },
+    { name: "Skills", href: "#skills" },
+    { name: "Contact", href: "#contact" },
+  ],
+  fr: [
+    { name: "Accueil", href: "#home" },
+    { name: "À propos", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Projets", href: "#portfolio" },
+    { name: "Compétences", href: "#skills" },
+    { name: "Contact", href: "#contact" },
+  ],
+};
 
 export default function Navbar() {
+  const { lang } = useLanguage();
+  const navItems = navItemsByLang[lang];
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("#home");
@@ -73,80 +83,63 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/80 border-slate-200 dark:bg-slate-950/95 dark:border-slate-800 backdrop-blur-md shadow-lg border-b"
+          ? "bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200/70 dark:border-slate-800/80 shadow-sm"
           : "bg-transparent"
       }`}
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-16 md:h-20">
-          {/* Logo */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 md:h-18 gap-4">
+          {/* Brand */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex mr-3 items-center gap-3 left-0 cursor-pointer"
+            transition={{ delay: 0.15 }}
+            className="flex items-center gap-2.5 cursor-pointer shrink-0 whitespace-nowrap group"
             onClick={() => scrollToSection("#home")}
           >
-            <span className="text-lg md:text-xl font-bold font-montserrat bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Software
-            </span>
-            <div className="flex items-center gap-1">
-              <Code2 className="w-6 h-6 text-indigo-500" />
-              <Palette className="w-5 h-5 text-purple-500" />
-              <TrendingUp className="w-5 h-5 text-pink-500" />
+            <div className="w-8 h-8 rounded-lg bg-linear-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+              <Code2 className="w-4 h-4 text-white" />
             </div>
-            <span className="text-lg md:text-xl font-bold font-montserrat bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Engineer
+            <span className="text-base lg:text-lg font-bold tracking-tight font-montserrat text-slate-900 dark:text-white">
+              Ziyad<span className="text-indigo-500">.</span>
             </span>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-6 items-center ml-auto mr-2 md:mr-4 w-full justify-end">
-            {navItems.map((item, index) => (
-              <motion.button
-                key={item.name}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * index }}
-                onClick={() => scrollToSection(item.href)}
-                className={`transition-colors relative group font-medium ${
-                  active === item.href
-                    ? "text-indigo-600 dark:text-white"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-                }`}
-              >
-                {item.name}
-                <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-linear-to-r from-indigo-500 to-pink-500 transition-all duration-300 ${
-                    active === item.href ? "w-full" : "w-0 group-hover:w-full"
+          <div className="hidden md:flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800/80 backdrop-blur-md">
+            {navItems.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <button
+                  key={item.href}
+                  onClick={() => scrollToSection(item.href)}
+                  className={`relative whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                   }`}
-                />
-              </motion.button>
-            ))}
+                >
+                  {item.name}
+                </button>
+              );
+            })}
+          </div>
 
-            {/* Toggle Button ADDED HERE */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              <ThemeToggle />
-            </motion.div>
-
-            <motion.button
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5 }}
+          {/* Right Controls */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
+            <LanguageToggle />
+            <ThemeToggle />
+            <button
               onClick={() => scrollToSection("#contact")}
-              className="px-6 py-2 bg-linear-to-r from-indigo-500 to-pink-500 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-indigo-500/50 transition-all duration-300"
+              className="whitespace-nowrap px-4 py-2 text-xs lg:text-sm bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-semibold hover:opacity-90 transition-all duration-200 shadow-sm"
             >
-              Let&apos;s Talk
-            </motion.button>
+              {lang === "fr" ? "Parlons-en" : "Let's Talk"}
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-4 md:hidden ml-auto">
-             {/* Toggle Button for Mobile */}
+          <div className="flex items-center gap-2.5 md:hidden ml-auto">
+            <LanguageToggle />
             <ThemeToggle />
             
             <motion.button
@@ -197,7 +190,7 @@ export default function Navbar() {
                 onClick={() => scrollToSection("#contact")}
                 className="w-full px-6 py-3 bg-linear-to-r from-indigo-500 to-pink-500 rounded-full font-semibold text-white hover:shadow-lg hover:shadow-indigo-500/50 transition-all duration-300"
               >
-                Let&apos;s Talk
+                {lang === "fr" ? "Parlons-en" : "Let's Talk"}
               </motion.button>
             </div>
           </motion.div>

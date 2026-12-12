@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { Linkedin, Github, Twitter, Instagram, Mail } from "lucide-react";
+import { useLanguage } from "@/lib/LanguageContext";
 
 export default function Social() {
+  const { lang } = useLanguage();
   const socialLinks = [
     { icon: Github, href: "https://github.com/ZiyadOuamna", label: "GitHub" },
     { icon: Linkedin, href: "https://www.linkedin.com/in/ziyad-ouamna/", label: "LinkedIn" },
@@ -27,13 +29,26 @@ export default function Social() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-            Follow{" "}
-            <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-              Me
-            </span>
+            {lang === "fr" ? (
+              <>
+                Suivez-
+                <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  Moi
+                </span>
+              </>
+            ) : (
+              <>
+                Follow{" "}
+                <span className="bg-linear-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
+                  Me
+                </span>
+              </>
+            )}
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base md:text-lg max-w-2xl mx-auto">
-            Connect with me on social media and stay updated with my latest projects and insights.
+            {lang === "fr"
+              ? "Connectez-vous avec moi sur les réseaux sociaux et suivez mes derniers projets et actualités."
+              : "Connect with me on social media and stay updated with my latest projects and insights."}
           </p>
         </motion.div>
 
@@ -83,7 +98,9 @@ export default function Social() {
           transition={{ delay: 0.6 }}
           className="mt-8 text-slate-500 dark:text-slate-400 text-sm md:text-base max-w-xl text-center"
         >
-          Let&apos;s collaborate and create something amazing together. Feel free to reach out!
+          {lang === "fr"
+            ? "Collaborons et créons quelque chose d'incroyable ensemble. N'hésitez pas à me contacter !"
+            : "Let's collaborate and create something amazing together. Feel free to reach out!"}
         </motion.p>
       </div>
     </section>

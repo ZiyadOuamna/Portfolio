@@ -2,48 +2,52 @@
 
 import { motion } from 'framer-motion';
 import { Code, Layers, Palette, Settings, Lightbulb, Database } from 'lucide-react';
+import { useLanguage } from '@/lib/LanguageContext';
 
 const Skills = () => {
+  const { lang } = useLanguage();
   const skillCategories = [
     {
-      title: 'Langages de Programmation',
+      title: lang === 'fr' ? 'Langages de Programmation' : 'Programming Languages',
       icon: Code,
       skills: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'C', 'Java', 'PHP', 'XML/DTD/XSD'],
       level: 90,
       color: 'from-blue-500 to-indigo-500'
     },
     {
-      title: 'Frameworks & Librairies',
+      title: lang === 'fr' ? 'Frameworks & Librairies' : 'Frameworks & Libraries',
       icon: Layers,
-      skills: ['React.js', 'Next.js', 'Tailwind CSS', 'Laravel', 'CodeIgniter', 'WordPress'],
+      skills: ['React.js', 'Next.js', 'Express.js', 'Tailwind CSS', 'Laravel', 'CodeIgniter', 'WordPress'],
       level: 85,
       color: 'from-purple-500 to-pink-500'
     },
     {
-      title: 'Design & Multimedia',
+      title: lang === 'fr' ? 'Design & Multimédia' : 'Design & Multimedia',
       icon: Palette,
       skills: ['Photoshop', 'Illustrator', 'Premier Pro', 'Audition', 'Figma', 'Canva', 'VN', 'UI/UX Design'],
       level: 88,
       color: 'from-orange-500 to-yellow-500'
     },
     {
-      title: 'Systèmes & Outils & Analyse',
+      title: lang === 'fr' ? 'Systèmes, Outils & Analyse' : 'Systems, Tools & Analysis',
       icon: Database,
-      skills: ['Linux', 'Git/GitHub', 'UML', 'Merise', 'VS Code/Eclipse/Miscrosoft SQL Server', 'Word/Power Point'],
+      skills: ['Linux', 'Git/GitHub', 'UML', 'Merise', 'VS Code/Eclipse/Microsoft SQL Server', 'Antigravity', 'Word/Power Point'],
       level: 82,
       color: 'from-green-500 to-emerald-500'
     },
     {
-      title: 'Architecture & Bases',
+      title: lang === 'fr' ? 'Architecture & Bases' : 'Architecture & Databases',
       icon: Settings,
       skills: ['Conception BD', 'API REST', 'Architecture Web', 'Responsive Design', 'Performance Optimization'],
       level: 85,
       color: 'from-red-500 to-pink-500'
     },
     {
-      title: 'Compétences Soft',
+      title: lang === 'fr' ? 'Compétences Soft' : 'Soft Skills',
       icon: Lightbulb,
-      skills: ['Résolution de Problèmes', 'Travail d\'Équipe', 'Communication', 'Leadership', 'Créativité'],
+      skills: lang === 'fr'
+        ? ['Résolution de Problèmes', 'Travail d\'Équipe', 'Communication', 'Leadership', 'Créativité']
+        : ['Problem Solving', 'Teamwork', 'Communication', 'Leadership', 'Creativity'],
       level: 92,
       color: 'from-cyan-500 to-blue-500'
     }
@@ -89,14 +93,27 @@ const Skills = () => {
           className="mb-8 text-center"
         >
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-3">
-            Compétences
-            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
-              Techniques
-            </span>
+            {lang === 'fr' ? (
+              <>
+                Compétences
+                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
+                  Techniques
+                </span>
+              </>
+            ) : (
+              <>
+                Technical
+                <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-3">
+                  Skills
+                </span>
+              </>
+            )}
           </h2>
           <div className="h-1 w-20 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto"></div>
           <p className="text-slate-600 dark:text-slate-400 text-sm mt-3 max-w-2xl mx-auto">
-            Les technologies et compétences que je maîtrise
+            {lang === 'fr'
+              ? 'Les technologies et compétences que je maîtrise'
+              : 'Technologies and skills I master'}
           </p>
         </motion.div>
 
