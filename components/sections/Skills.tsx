@@ -29,9 +29,9 @@ const Skills = () => {
       color: 'from-orange-500 to-yellow-500'
     },
     {
-      title: lang === 'fr' ? 'Systèmes, Outils & Analyse' : 'Systems, Tools & Analysis',
+      title: lang === 'fr' ? 'Systèmes, Data & Outils' : 'Systems, Data & Tools',
       icon: Database,
-      skills: ['Linux', 'Git/GitHub', 'UML', 'Merise', 'VS Code/Eclipse/Microsoft SQL Server', 'Antigravity', 'Word/Power Point'],
+      skills: ['Linux', 'Git/GitHub', 'UML', 'Merise', 'VS Code/Eclipse/Microsoft SQL Server', 'Talend', 'Weka', 'Power BI', 'Antigravity', 'Word/Power Point'],
       level: 82,
       color: 'from-green-500 to-emerald-500'
     },
