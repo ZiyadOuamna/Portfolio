@@ -59,14 +59,14 @@ export default function CompaniesBar() {
       id="companies"
       className="relative bg-white dark:bg-slate-950 border-y border-slate-200 dark:border-slate-800/80 transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800/80">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[195px_1fr] divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800/80">
           {/* Left editorial label */}
-          <div className="px-6 py-6 lg:py-8 flex flex-col justify-center">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1.5">
+          <div className="px-4 py-3.5 lg:py-4 flex flex-col justify-center">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
               {lang === "fr" ? "Parcours" : "Track Record"}
             </span>
-            <p className="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
+            <p className="text-xs font-semibold text-slate-900 dark:text-white leading-snug">
               {lang === "fr"
                 ? "Entreprises & Collaborations"
                 : "Companies & Collaborations"}
@@ -85,10 +85,10 @@ export default function CompaniesBar() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.35, delay: idx * 0.06 }}
-                  className="group h-full px-6 py-6 lg:py-8 flex items-center gap-4 hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors duration-200"
+                  className="group h-full px-4 py-3.5 lg:py-4 flex items-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors duration-200"
                 >
                   {/* Compact logo tile */}
-                  <div className="w-16 h-12 rounded-lg bg-white p-1.5 ring-1 ring-slate-200/90 dark:ring-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="w-12 h-10 rounded-lg bg-white p-1 ring-1 ring-slate-200/90 dark:ring-white/10 flex items-center justify-center shrink-0 overflow-hidden">
                     <img
                       src={getAssetPath(company.logo)}
                       alt={company.name}
@@ -98,12 +98,12 @@ export default function CompaniesBar() {
 
                   {/* Left-aligned editorial metadata */}
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white truncate">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <h3 className="text-[13px] font-semibold tracking-tight text-slate-900 dark:text-white truncate">
                         {company.name}
                       </h3>
                       {company.href ? (
-                        <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                       ) : (
                         <span className="text-[10px] font-mono text-slate-400 dark:text-slate-600 shrink-0">
                           {company.index}
@@ -111,11 +111,11 @@ export default function CompaniesBar() {
                       )}
                     </div>
 
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                       {detail}
                     </p>
 
-                    <div className="flex items-center gap-1.5 mt-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center gap-1.5 mt-1 text-[10px] font-medium text-slate-600 dark:text-slate-400">
                       <span>{role}</span>
                       <span className="text-slate-300 dark:text-slate-700">·</span>
                       <span className="text-slate-500 dark:text-slate-500">{company.city}</span>
