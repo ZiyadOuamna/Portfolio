@@ -121,18 +121,11 @@ export default function CompaniesBar() {
           <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 block mb-1">
             {lang === "fr" ? "PARCOURS" : "TRACK RECORD"}
           </span>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-              {lang === "fr"
-                ? "Entreprises & Collaborations"
-                : "Companies & Collaborations"}
-            </h2>
-            <span className="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
-              {lang === "fr"
-                ? "RECOMMANDATIONS & RÉSULTATS · 3 collaborations"
-                : "RECOMMENDATIONS & RESULTS · 3 collaborations"}
-            </span>
-          </div>
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            {lang === "fr"
+              ? "Entreprises & Collaborations"
+              : "Companies & Collaborations"}
+          </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {lang === "fr"
               ? "Ce qu'en disent les équipes et clients avec qui j'ai collaboré"
